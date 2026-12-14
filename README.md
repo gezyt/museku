@@ -1,33 +1,55 @@
 # SlotMuse
 
-Aplikasi Android pribadi: 10 slot akun Muse (muse.ai) dalam satu aplikasi.
-Tiap slot berjalan di proses WebView tersendiri dengan direktori data
-tersendiri, jadi login/cookie antar-slot terpisah total.
+![SlotMuse](slotmuse.jpg)
 
-Ditulis dari nol (Java native, tanpa library tambahan) untuk Pak Gunanto.
-Bukan aplikasi resmi Meta dan tidak berafiliasi dengan FNATIX/Musenatix.
+10 akun Muse, satu aplikasi.
 
-## Fitur v1.0.0
-- 10 slot akun, masing-masing login sendiri
-- Ganti nama slot (ketuk lama kartu slot)
-- Reset slot: hapus login/cookie/cache satu slot saja
-- Sakelar "Jaga slot tetap hidup" (foreground service per slot, opsional)
-- Upload berkas dari halaman web, unduhan ke folder Download
-- Izin kamera/mikrofon untuk fitur suara di halaman web
-- Tombol beranda, muat ulang, tutup di tiap slot; tombol Back mengikuti riwayat web
+SlotMuse adalah aplikasi Android pribadi untuk membuka beberapa akun
+Muse (muse.ai) dari satu aplikasi. Setiap akun punya slot sendiri yang
+berjalan di proses WebView tersendiri, jadi login, cookie, dan data
+antar-slot terpisah total dan tidak saling tercampur.
 
-## Build
+## Fitur
+
+- **10 slot akun terpisah** — tiap slot login sendiri, muncul sebagai
+  tugas sendiri di layar recent
+- **Nama slot bebas** — ketuk lama kartu slot, misalnya "Sekolah",
+  "Pribadi", "Blog"
+- **Jaga slot tetap hidup** — sakelar keep-alive agar slot yang dibuka
+  tetap berjalan di latar belakang (foreground service per slot)
+- **Reset per slot** — hapus login/cookie/cache satu slot saja tanpa
+  mengganggu slot lain
+- **Upload & unduh berkas** — pemilih berkas dari halaman web, unduhan
+  masuk ke folder Download
+- **Kamera & mikrofon** — izin diteruskan untuk fitur suara di halaman web
+- Ringan: APK ±61 KB, tanpa iklan, tanpa library tambahan
+
+## Unduh
+
+Unduh APK terbaru dari halaman
+[Releases](https://github.com/gezyt/museku/releases) repo ini, lalu pasang
+di Android (minimal Android 9). Android mungkin meminta izin memasang
+aplikasi dari sumber ini; izinkan untuk melanjutkan. Play Protect mungkin
+menampilkan peringatan karena aplikasi bukan dari Play Store — pilih
+*Detail selengkapnya → Tetap instal*.
+
+## Catatan
+
+- SlotMuse membuka muse.ai di dalam slot akun masing-masing. Akun Muse
+  disiapkan oleh pengguna sendiri.
+- Login Google di dalam WebView kadang ditolak Google; bila itu terjadi,
+  gunakan login email/kode di muse.ai.
+- Aplikasi pribadi, bukan aplikasi resmi Meta, dan tidak berafiliasi
+  dengan FNATIX/Musenatix. Ditulis dari nol (Java native).
+- Data login tersimpan hanya di HP pengguna, per slot.
+
+## Build dari source
+
 Butuh JDK 17+ dan Android SDK (build-tools 35, platform android-35):
 
     ANDROID_SDK=~/workspace/android-sdk ./build.sh
 
-Hasil: `SlotMuse-v1.0.0.apk`, ditandatangani dengan `keystore/slotmuse.keystore`.
-Simpan keystore itu baik-baik: update berikutnya harus memakai kunci yang sama
-agar bisa menimpa instalasi lama tanpa menghapus data login.
-
-## Catatan
-- Minimal Android 9 (API 28), target Android 15 (API 35).
-- Karena dipasang dari luar Play Store, Android akan meminta izin
-  "instal aplikasi dari sumber ini" saat pertama kali memasang.
-- Login Google di dalam WebView kadang ditolak Google; bila itu terjadi,
-  gunakan login email/kode di muse.ai.
+Hasil: `SlotMuse-v1.0.0.apk`. Rilis baru dibuat dengan mendorong tag
+versi (mis. `v1.0.1`); GitHub Actions otomatis membuat Release berisi APK
+dari repo. Ilustrasi banner digambar ulang dengan
+`python3 tools/make-banner.py`.

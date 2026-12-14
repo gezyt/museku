@@ -1,0 +1,31 @@
+name: Release APK
+
+# Mendorong tag versi (mis. v1.0.1) otomatis membuat GitHub Release
+# berisi APK yang ada di repo, dengan catatan dari RELEASE_NOTES.md.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buat GitHub Release berisi APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          APK=$(ls SlotMuse-*.apk | head -n 1)
+          echo "Tag: $TAG  APK: $APK"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --title "SlotMuse $TAG" \
+              --notes-file RELEASE_NOTES.md
+          fi
