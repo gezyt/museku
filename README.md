@@ -33,6 +33,13 @@ aplikasi dari sumber ini; izinkan untuk melanjutkan. Play Protect mungkin
 menampilkan peringatan karena aplikasi bukan dari Play Store — pilih
 *Detail selengkapnya → Tetap instal*.
 
+## Versi Desktop Linux
+
+Ada juga **SlotMuse Desktop** untuk Linux Mint dan sekeluarga, fungsinya
+sama: 10 slot Muse, login terpisah tiap slot. Unduh `.deb` atau
+`.AppImage` dari halaman Releases (tag `desktop-v*`), source-nya di
+folder [`desktop/`](desktop/).
+
 ## Catatan
 
 - SlotMuse membuka muse.ai di dalam slot akun masing-masing. Akun Muse

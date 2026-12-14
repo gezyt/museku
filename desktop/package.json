@@ -1,0 +1,41 @@
+{
+  "name": "slotmuse-desktop",
+  "version": "1.0.0",
+  "description": "10 akun Muse dalam satu aplikasi desktop Linux, tiap slot login terpisah",
+  "main": "src/main.js",
+  "author": "PakGun <gunanto1010@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "id.pakgun.slotmuse.desktop",
+    "productName": "SlotMuse",
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network",
+      "icon": "assets/icon.png",
+      "synopsis": "10 slot akun Muse, login terpisah tiap slot"
+    },
+    "deb": {
+      "maintainer": "PakGun <gunanto1010@gmail.com>"
+    },
+    "appImage": {
+      "artifactName": "SlotMuse-Desktop-${version}.AppImage"
+    }
+  },
+  "homepage": "https://github.com/gezyt/museku"
+}

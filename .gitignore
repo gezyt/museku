@@ -2,3 +2,5 @@ build/
 keystore/
 *.idsig
 icon-preview.png
+desktop/node_modules/
+desktop/dist/

@@ -1,0 +1,54 @@
+name: Release Desktop Linux
+
+# Mendorong tag desktop-v* (mis. desktop-v1.0.0) membangun SlotMuse
+# Desktop di CI lalu menerbitkan GitHub Release berisi .deb + AppImage.
+on:
+  push:
+    tags:
+      - "desktop-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: npm run dist
+      - name: Buat GitHub Release berisi .deb + AppImage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cat > /tmp/notes.md << 'EOF'
+          SlotMuse Desktop untuk Linux (Linux Mint dan sekeluarga).
+
+          Fungsinya sama dengan versi Android: 10 slot akun Muse
+          (muse.ai), tiap slot jendela sendiri dengan login, cookie,
+          dan data terpisah total. Ganti nama slot, reset per slot,
+          waktu "terakhir dibuka" bahasa Indonesia, opsi tetap berjalan
+          di tray, unduhan ke folder Downloads.
+
+          Pasang di Linux Mint, pilih salah satu:
+
+          - `.deb` (disarankan): unduh, klik dua kali, Install Package.
+            Aplikasi muncul di menu sebagai SlotMuse.
+          - `.AppImage`: unduh, klik kanan -> Properties -> Permissions ->
+            Allow executing file as program, lalu klik dua kali.
+
+          Ukuran besar karena membawa mesin Chromium sendiri (Electron),
+          yang membuat login tiap slot benar-benar terpisah.
+          EOF
+          gh release create "$TAG" dist/*.deb dist/*.AppImage \
+            --title "SlotMuse Desktop ${TAG#desktop-}" \
+            --notes-file /tmp/notes.md
