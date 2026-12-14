@@ -10,7 +10,6 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.text.format.DateUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -144,8 +143,7 @@ public class MainActivity extends Activity {
         texts.setPadding(dp(12), 0, dp(8), 0);
         texts.addView(text(names[slot - 1], 17, INK, true));
         long last = SlotStore.lastOpened(this, slot);
-        String status = last == 0 ? "Belum pernah dibuka"
-                : "Terakhir dibuka " + DateUtils.getRelativeTimeSpanString(last);
+        String status = last == 0 ? "Belum pernah dibuka" : waktuRelatif(last);
         texts.addView(text(status, 12, MUTED, false));
         card.addView(texts, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -226,6 +224,22 @@ public class MainActivity extends Activity {
                         != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 7);
         }
+    }
+
+    /** "Terakhir dibuka ..." dalam bahasa Indonesia, apa pun bahasa HP-nya. */
+    private String waktuRelatif(long waktu) {
+        long detik = Math.max(0, (System.currentTimeMillis() - waktu) / 1000);
+        if (detik < 60) return "Baru saja dibuka";
+        long menit = detik / 60;
+        if (menit < 60) return "Terakhir dibuka " + menit + " menit lalu";
+        long jam = menit / 60;
+        if (jam < 24) return "Terakhir dibuka " + jam + " jam lalu";
+        long hari = jam / 24;
+        if (hari == 1) return "Terakhir dibuka kemarin";
+        if (hari < 7) return "Terakhir dibuka " + hari + " hari lalu";
+        if (hari < 30) return "Terakhir dibuka " + (hari / 7) + " minggu lalu";
+        if (hari < 365) return "Terakhir dibuka " + (hari / 30) + " bulan lalu";
+        return "Terakhir dibuka " + (hari / 365) + " tahun lalu";
     }
 
     private TextView text(String s, int sp, int color, boolean bold) {

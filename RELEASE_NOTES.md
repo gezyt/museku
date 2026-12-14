@@ -1,11 +1,14 @@
-SlotMuse v1.0.1 — perbaikan tampilan Android 15.
+SlotMuse v1.0.1 — waktu bahasa Indonesia + perbaikan tampilan Android 15.
 
-Di Android 15, aplikasi yang menargetkan versi itu dipaksa tampil
-edge-to-edge, sehingga judul layar utama dan toolbar slot bisa tertutup
-status bar / navigation bar. Versi ini mematikan paksaan itu, jadi
-tampilan kembali seperti di Android versi sebelumnya. Tidak ada
-perubahan fitur; login di tiap slot tetap utuh karena APK ini
-ditandatangani kunci yang sama dan bisa dipasang menimpa v1.0.0.
+- Tulisan "Terakhir dibuka ..." sekarang selalu bahasa Indonesia
+  ("5 menit lalu", "kemarin", dan seterusnya), apa pun bahasa HP-nya.
+- Di Android 15, aplikasi dipaksa tampil edge-to-edge sehingga judul
+  layar utama dan toolbar slot bisa tertutup status bar. Versi ini
+  mematikan paksaan itu, jadi tampilan kembali normal.
+
+APK ini ditandatangani kunci yang sama dengan v1.0.0 dan dipasang
+menimpa aplikasi yang sudah ada — nama slot dan login di tiap slot
+tetap utuh, tidak perlu login ulang. Jangan uninstall dulu.
 
 Isi aplikasinya:
 
