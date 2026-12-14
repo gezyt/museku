@@ -49,7 +49,7 @@ Butuh JDK 17+ dan Android SDK (build-tools 35, platform android-35):
 
     ANDROID_SDK=~/workspace/android-sdk ./build.sh
 
-Hasil: `SlotMuse-v1.0.0.apk`. Rilis baru dibuat dengan mendorong tag
+Hasil: `SlotMuse-v<versi>.apk` sesuai `versionName` di manifest. Rilis baru dibuat dengan mendorong tag
 versi (mis. `v1.0.1`); GitHub Actions otomatis membuat Release berisi APK
 dari repo. Ilustrasi banner digambar ulang dengan
 `python3 tools/make-banner.py`.

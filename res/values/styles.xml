@@ -5,6 +5,9 @@
         <item name="android:navigationBarColor">#E8F3FB</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">#E8F3FB</item>
+        <!-- Target Android 15 memaksa edge-to-edge; tanpa ini judul dan
+             toolbar bisa tertutup status bar / navigation bar. -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
         <item name="android:fontFamily">sans</item>
     </style>
 </resources>

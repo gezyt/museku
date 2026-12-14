@@ -20,7 +20,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          APK=$(ls SlotMuse-*.apk | head -n 1)
+          APK=$(ls SlotMuse-*.apk | sort -V | tail -n 1)
           echo "Tag: $TAG  APK: $APK"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" --clobber

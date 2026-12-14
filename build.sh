@@ -5,6 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+VERSION=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml | head -n 1)
+APK="SlotMuse-v${VERSION}.apk"
+
 SDK="${ANDROID_SDK:-$HOME/workspace/android-sdk}"
 BT="$SDK/build-tools/35.0.0"
 ANDROID_JAR="$SDK/platforms/android-35/android.jar"
@@ -46,6 +49,6 @@ fi
 "$BT/apksigner" sign --ks keystore/slotmuse.keystore \
   --ks-pass "pass:${KEYSTORE_PASS:-slotmuse-pakgun}" \
   --key-pass "pass:${KEYSTORE_PASS:-slotmuse-pakgun}" \
-  --out SlotMuse-v1.0.0.apk "$OUT/slotmuse-aligned.apk"
-"$BT/apksigner" verify --verbose SlotMuse-v1.0.0.apk
-ls -lh SlotMuse-v1.0.0.apk
+  --out "$APK" "$OUT/slotmuse-aligned.apk"
+"$BT/apksigner" verify --verbose "$APK"
+ls -lh "$APK"
