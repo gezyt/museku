@@ -136,6 +136,16 @@ function openSlot(slot) {
     },
   });
   slotWindows.set(slot, win);
+  // Judul jendela harus tetap nama slot, jangan tertimpa judul halaman
+  // muse.ai, supaya tiap slot mudah dibedakan di taskbar / Alt-Tab.
+  const keepTitle = (w) => {
+    w.on('page-title-updated', (e) => {
+      e.preventDefault();
+      if (!w.isDestroyed()) w.setTitle(`${slotName(slot)} — SlotMuse`);
+    });
+  };
+  keepTitle(win);
+  win.webContents.on('did-create-window', keepTitle);
   store.lastOpened[slot] = Date.now();
   saveStore();
   pushState();
@@ -192,7 +202,12 @@ ipcMain.handle('reset-slot', async (_e, slot) => {
 ipcMain.handle('set-tray', (_e, on) => {
   store.tray = !!on;
   saveStore();
-  if (store.tray) setupTray();
+  if (store.tray) {
+    setupTray();
+  } else if (tray) {
+    tray.destroy();
+    tray = null;
+  }
   return state();
 });
 

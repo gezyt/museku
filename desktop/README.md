@@ -18,10 +18,10 @@ cookie, dan data antar-slot terpisah total.
 
 Pilih salah satu dari halaman Releases:
 
-- **`.deb`** (disarankan): unduh `slotmuse-desktop_1.0.0_amd64.deb`,
+- **`.deb`** (disarankan): unduh `slotmuse-desktop_1.0.1_amd64.deb`,
   klik dua kali, lalu *Install Package*. Aplikasi muncul di menu
   sebagai **SlotMuse**.
-- **`.AppImage`**: unduh `SlotMuse-Desktop-1.0.0.AppImage`, klik kanan →
+- **`.AppImage`**: unduh `SlotMuse-Desktop-1.0.1.AppImage`, klik kanan →
   *Properties → Permissions → Allow executing file as program*, lalu
   klik dua kali. Tanpa instalasi.
 
