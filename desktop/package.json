@@ -1,7 +1,7 @@
 {
   "name": "slotmuse-desktop",
-  "version": "1.0.1",
-  "description": "10 akun Muse dalam satu aplikasi desktop Linux, tiap slot login terpisah",
+  "version": "1.1.0",
+  "description": "Akun Muse dalam satu aplikasi desktop Linux, tiap slot login terpisah, slot bisa ditambah",
   "main": "src/main.js",
   "author": "PakGun <gunanto1010@gmail.com>",
   "license": "MIT",
@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "id.pakgun.slotmuse.desktop",
-    "productName": "SlotMuse",
+    "productName": "Museku",
     "files": [
       "src/**",
       "assets/**",
@@ -28,13 +28,13 @@
       ],
       "category": "Network",
       "icon": "assets/icon.png",
-      "synopsis": "10 slot akun Muse, login terpisah tiap slot"
+      "synopsis": "Slot akun Muse, login terpisah tiap slot, bisa ditambah"
     },
     "deb": {
       "maintainer": "PakGun <gunanto1010@gmail.com>"
     },
     "appImage": {
-      "artifactName": "SlotMuse-Desktop-${version}.AppImage"
+      "artifactName": "Museku-Desktop-${version}.AppImage"
     }
   },
   "homepage": "https://github.com/gezyt/museku"

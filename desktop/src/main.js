@@ -2,16 +2,21 @@ const { app, BrowserWindow, ipcMain, session, shell, Tray, Menu, Notification, n
 const path = require('path');
 const fs = require('fs');
 
-const SLOT_COUNT = 10;
+const DEFAULT_SLOTS = 10;
+const MAX_SLOTS = 99;
 const HOME_URL = 'https://muse.ai';
 
 let mainWindow = null;
 let tray = null;
 const slotWindows = new Map(); // slot -> BrowserWindow
 
+// Nama aplikasi kini Museku, tapi folder data tetap yang lama (SlotMuse)
+// supaya nama slot dan login yang sudah ada tidak hilang saat update.
+app.setPath('userData', path.join(app.getPath('appData'), 'SlotMuse'));
+
 // ---------- penyimpanan sederhana (nama slot, terakhir dibuka, tray) ----------
 const storeFile = () => path.join(app.getPath('userData'), 'slots.json');
-let store = { names: {}, lastOpened: {}, tray: false };
+let store = { names: {}, lastOpened: {}, tray: false, slotCount: DEFAULT_SLOTS };
 
 function loadStore() {
   try {
@@ -22,12 +27,16 @@ function saveStore() {
   try { fs.writeFileSync(storeFile(), JSON.stringify(store, null, 2)); } catch (_) {}
 }
 const slotName = (slot) => store.names[slot] || `Akun ${slot}`;
+const slotCount = () => Math.max(DEFAULT_SLOTS,
+  Math.min(MAX_SLOTS, store.slotCount || DEFAULT_SLOTS));
 const partition = (slot) => `persist:slot${slot}`;
 
 function state() {
   return {
     tray: !!store.tray,
-    slots: Array.from({ length: SLOT_COUNT }, (_, i) => {
+    slotCount: slotCount(),
+    maxSlots: MAX_SLOTS,
+    slots: Array.from({ length: slotCount() }, (_, i) => {
       const slot = i + 1;
       return {
         slot,
@@ -51,7 +60,7 @@ function createMainWindow() {
     height: 900,
     minWidth: 440,
     minHeight: 600,
-    title: 'SlotMuse',
+    title: 'Museku',
     icon: path.join(__dirname, '..', 'assets', 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {
@@ -75,9 +84,9 @@ function setupTray() {
   const icon = nativeImage.createFromPath(
     path.join(__dirname, '..', 'assets', 'icon.png')).resize({ width: 24, height: 24 });
   tray = new Tray(icon);
-  tray.setToolTip('SlotMuse');
+  tray.setToolTip('Museku');
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Buka SlotMuse', click: showMain },
+    { label: 'Buka Museku', click: showMain },
     { type: 'separator' },
     { label: 'Keluar', click: () => { app.isQuitting = true; app.quit(); } },
   ]));
@@ -126,7 +135,7 @@ function openSlot(slot) {
   const win = new BrowserWindow({
     width: 1180,
     height: 820,
-    title: `${slotName(slot)} — SlotMuse`,
+    title: `${slotName(slot)} — Museku`,
     icon: path.join(__dirname, '..', 'assets', 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {
@@ -141,7 +150,7 @@ function openSlot(slot) {
   const keepTitle = (w) => {
     w.on('page-title-updated', (e) => {
       e.preventDefault();
-      if (!w.isDestroyed()) w.setTitle(`${slotName(slot)} — SlotMuse`);
+      if (!w.isDestroyed()) w.setTitle(`${slotName(slot)} — Museku`);
     });
   };
   keepTitle(win);
@@ -185,7 +194,7 @@ ipcMain.handle('rename-slot', (_e, slot, name) => {
     store.names[slot] = clean;
     saveStore();
     const win = slotWindows.get(slot);
-    if (win && !win.isDestroyed()) win.setTitle(`${clean} — SlotMuse`);
+    if (win && !win.isDestroyed()) win.setTitle(`${clean} — Museku`);
   }
   return state();
 });
@@ -197,6 +206,28 @@ ipcMain.handle('reset-slot', async (_e, slot) => {
   await ses.clearCache();
   delete store.lastOpened[slot];
   saveStore();
+  return state();
+});
+ipcMain.handle('add-slot', () => {
+  if (slotCount() < MAX_SLOTS) {
+    store.slotCount = slotCount() + 1;
+    saveStore();
+  }
+  return state();
+});
+ipcMain.handle('remove-slot', async (_e, slot) => {
+  // Hanya slot terakhir tambahan yang bisa dihapus dari daftar.
+  if (slot === slotCount() && slot > DEFAULT_SLOTS) {
+    const win = slotWindows.get(slot);
+    if (win && !win.isDestroyed()) win.close();
+    const ses = session.fromPartition(partition(slot));
+    await ses.clearStorageData();
+    await ses.clearCache();
+    delete store.names[slot];
+    delete store.lastOpened[slot];
+    store.slotCount = slot - 1;
+    saveStore();
+  }
   return state();
 });
 ipcMain.handle('set-tray', (_e, on) => {

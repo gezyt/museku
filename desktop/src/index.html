@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
-<title>SlotMuse</title>
+<title>Museku</title>
 <style>
   :root { --bg:#e8f3fb; --card:#fff; --ink:#172b42; --muted:#5a7087; --accent:#1565c0; --soft:#d2e8f8; }
   @media (prefers-color-scheme: dark) {
@@ -25,6 +25,9 @@
   button { border:0; cursor:pointer; font:inherit; }
   .open { background:var(--accent); color:#fff; font-weight:700; padding:10px 22px; border-radius:12px; }
   .open:hover { filter:brightness(1.12); }
+  .add-slot { width:100%; background:var(--soft); color:var(--accent); font-weight:700;
+              font-size:16px; padding:14px 16px; border-radius:16px; margin-bottom:10px; }
+  .add-slot:hover { filter:brightness(1.05); }
   .icon-btn { background:transparent; color:var(--muted); font-size:17px; padding:8px 6px; border-radius:8px; }
   .icon-btn:hover { background:var(--soft); color:var(--accent); }
   .tray-card { justify-content:space-between; }
@@ -44,9 +47,10 @@
 </style>
 </head>
 <body>
-  <h1>SlotMuse</h1>
-  <p class="sub">10 slot Muse dalam satu aplikasi. Tiap slot login sendiri,
-     cookie dan datanya terpisah total dari slot lain.</p>
+  <h1>Museku</h1>
+  <p class="sub">Slot Muse dalam satu aplikasi. Tiap slot login sendiri,
+     cookie dan datanya terpisah total dari slot lain. Kurang? Tambah slot
+     di bawah daftar.</p>
 
   <div class="card tray-card">
     <div class="texts">
@@ -57,6 +61,7 @@
   </div>
 
   <div id="list"></div>
+  <button class="add-slot" id="addSlot">+ Tambah Slot</button>
 
   <p class="note">Klik ✎ untuk mengganti nama slot, ↺ untuk mereset
      (menghapus login) slot itu.<br><br>
@@ -69,6 +74,17 @@
     <div class="row">
       <button class="ghost" id="renameCancel">Batal</button>
       <button class="open" id="renameSave">Simpan</button>
+    </div>
+  </dialog>
+
+  <dialog id="removeDialog">
+    <h2 id="removeTitle">Hapus slot?</h2>
+    <p>Kartu slot ini hilang dari daftar dan loginnya ikut dihapus.
+       Slot lain tidak terpengaruh. Slot bisa ditambah lagi nanti,
+       tapi harus login ulang.</p>
+    <div class="row">
+      <button class="ghost" id="removeCancel">Batal</button>
+      <button class="danger" id="removeOk">Hapus</button>
     </div>
   </dialog>
 

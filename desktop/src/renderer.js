@@ -19,6 +19,8 @@ function waktuRelatif(waktu) {
 
 function render(state) {
   trayBox.checked = !!state.tray;
+  document.getElementById('addSlot').style.display =
+    state.slotCount < state.maxSlots ? '' : 'none';
   list.innerHTML = '';
   for (const s of state.slots) {
     const card = document.createElement('div');
@@ -62,6 +64,20 @@ function render(state) {
       document.getElementById('resetDialog').showModal();
     };
 
+    if (s.slot === state.slotCount && s.slot > 10) {
+      const remove = document.createElement('button');
+      remove.className = 'icon-btn';
+      remove.title = 'Hapus slot ini dari daftar';
+      remove.textContent = '✕';
+      remove.onclick = () => {
+        currentSlot = s.slot;
+        document.getElementById('removeTitle').textContent =
+          `Hapus ${s.name} dari daftar?`;
+        document.getElementById('removeDialog').showModal();
+      };
+      card.appendChild(remove);
+    }
+
     const open = document.createElement('button');
     open.className = 'open';
     open.textContent = s.open ? 'Tampilkan' : 'Buka';
@@ -88,6 +104,14 @@ document.getElementById('resetOk').onclick = async () => {
 };
 document.getElementById('resetCancel').onclick = () =>
   document.getElementById('resetDialog').close();
+document.getElementById('addSlot').onclick = async () =>
+  render(await window.slotmuse.addSlot());
+document.getElementById('removeOk').onclick = async () => {
+  document.getElementById('removeDialog').close();
+  render(await window.slotmuse.removeSlot(currentSlot));
+};
+document.getElementById('removeCancel').onclick = () =>
+  document.getElementById('removeDialog').close();
 trayBox.onchange = async () => render(await window.slotmuse.setTray(trayBox.checked));
 
 window.slotmuse.onState(render);
