@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="id.pakgun.slotmuse"
-    android:versionCode="2"
-    android:versionName="1.0.1">
+    android:versionCode="3"
+    android:versionName="1.1.0">
 
     <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35" />
 
@@ -16,7 +16,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <application
-        android:label="SlotMuse"
+        android:label="Museku"
         android:icon="@mipmap/ic_launcher"
         android:theme="@style/AppTheme"
         android:allowBackup="false"
@@ -67,6 +67,67 @@
             android:process=":acc10" android:taskAffinity="id.pakgun.slotmuse.acc10"
             android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
 
+        <activity android:name=".Acc11Activity" android:exported="false" android:label="Akun 11"
+            android:process=":acc11" android:taskAffinity="id.pakgun.slotmuse.acc11"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc12Activity" android:exported="false" android:label="Akun 12"
+            android:process=":acc12" android:taskAffinity="id.pakgun.slotmuse.acc12"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc13Activity" android:exported="false" android:label="Akun 13"
+            android:process=":acc13" android:taskAffinity="id.pakgun.slotmuse.acc13"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc14Activity" android:exported="false" android:label="Akun 14"
+            android:process=":acc14" android:taskAffinity="id.pakgun.slotmuse.acc14"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc15Activity" android:exported="false" android:label="Akun 15"
+            android:process=":acc15" android:taskAffinity="id.pakgun.slotmuse.acc15"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc16Activity" android:exported="false" android:label="Akun 16"
+            android:process=":acc16" android:taskAffinity="id.pakgun.slotmuse.acc16"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc17Activity" android:exported="false" android:label="Akun 17"
+            android:process=":acc17" android:taskAffinity="id.pakgun.slotmuse.acc17"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc18Activity" android:exported="false" android:label="Akun 18"
+            android:process=":acc18" android:taskAffinity="id.pakgun.slotmuse.acc18"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc19Activity" android:exported="false" android:label="Akun 19"
+            android:process=":acc19" android:taskAffinity="id.pakgun.slotmuse.acc19"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc20Activity" android:exported="false" android:label="Akun 20"
+            android:process=":acc20" android:taskAffinity="id.pakgun.slotmuse.acc20"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc21Activity" android:exported="false" android:label="Akun 21"
+            android:process=":acc21" android:taskAffinity="id.pakgun.slotmuse.acc21"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc22Activity" android:exported="false" android:label="Akun 22"
+            android:process=":acc22" android:taskAffinity="id.pakgun.slotmuse.acc22"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc23Activity" android:exported="false" android:label="Akun 23"
+            android:process=":acc23" android:taskAffinity="id.pakgun.slotmuse.acc23"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc24Activity" android:exported="false" android:label="Akun 24"
+            android:process=":acc24" android:taskAffinity="id.pakgun.slotmuse.acc24"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc25Activity" android:exported="false" android:label="Akun 25"
+            android:process=":acc25" android:taskAffinity="id.pakgun.slotmuse.acc25"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc26Activity" android:exported="false" android:label="Akun 26"
+            android:process=":acc26" android:taskAffinity="id.pakgun.slotmuse.acc26"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc27Activity" android:exported="false" android:label="Akun 27"
+            android:process=":acc27" android:taskAffinity="id.pakgun.slotmuse.acc27"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc28Activity" android:exported="false" android:label="Akun 28"
+            android:process=":acc28" android:taskAffinity="id.pakgun.slotmuse.acc28"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc29Activity" android:exported="false" android:label="Akun 29"
+            android:process=":acc29" android:taskAffinity="id.pakgun.slotmuse.acc29"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".Acc30Activity" android:exported="false" android:label="Akun 30"
+            android:process=":acc30" android:taskAffinity="id.pakgun.slotmuse.acc30"
+            android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden" />
+
         <!-- Layanan keep-alive per slot (opsional, dinyalakan pengguna). -->
         <service android:name=".SlotService1" android:exported="false" android:process=":acc1"
             android:foregroundServiceType="specialUse">
@@ -114,6 +175,106 @@
                 android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
         </service>
         <service android:name=".SlotService10" android:exported="false" android:process=":acc10"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService11" android:exported="false" android:process=":acc11"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService12" android:exported="false" android:process=":acc12"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService13" android:exported="false" android:process=":acc13"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService14" android:exported="false" android:process=":acc14"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService15" android:exported="false" android:process=":acc15"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService16" android:exported="false" android:process=":acc16"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService17" android:exported="false" android:process=":acc17"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService18" android:exported="false" android:process=":acc18"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService19" android:exported="false" android:process=":acc19"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService20" android:exported="false" android:process=":acc20"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService21" android:exported="false" android:process=":acc21"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService22" android:exported="false" android:process=":acc22"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService23" android:exported="false" android:process=":acc23"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService24" android:exported="false" android:process=":acc24"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService25" android:exported="false" android:process=":acc25"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService26" android:exported="false" android:process=":acc26"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService27" android:exported="false" android:process=":acc27"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService28" android:exported="false" android:process=":acc28"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService29" android:exported="false" android:process=":acc29"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />
+        </service>
+        <service android:name=".SlotService30" android:exported="false" android:process=":acc30"
             android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Menjaga slot akun yang dibuka pengguna tetap hidup di latar belakang atas pilihan pengguna" />

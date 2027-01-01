@@ -268,7 +268,7 @@ public abstract class BaseAccountActivity extends Activity {
             String cookies = CookieManager.getInstance().getCookie(url);
             if (cookies != null) req.addRequestHeader("Cookie", cookies);
             req.setTitle(fileName);
-            req.setDescription("Unduhan SlotMuse");
+            req.setDescription("Unduhan Museku");
             req.setNotificationVisibility(
                     DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);

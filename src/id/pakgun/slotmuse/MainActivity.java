@@ -22,7 +22,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 /**
- * Layar utama SlotMuse: daftar 10 slot akun. Tiap slot membuka muse.ai
+ * Layar utama Museku: daftar slot akun. Tiap slot membuka muse.ai
  * di proses WebView tersendiri sehingga login/cookie tidak tercampur.
  * UI dibangun dari kode (tanpa library tambahan) agar APK tetap kecil.
  */
@@ -50,10 +50,11 @@ public class MainActivity extends Activity {
         root.setPadding(dp(20), dp(24), dp(20), dp(28));
         scroll.addView(root);
 
-        TextView title = text("SlotMuse", 30, INK, true);
+        TextView title = text("Museku", 30, INK, true);
         root.addView(title);
-        TextView sub = text("10 slot Muse dalam satu aplikasi. Tiap slot login sendiri, "
-                + "cookie dan datanya terpisah total dari slot lain.", 14, MUTED, false);
+        TextView sub = text("Slot Muse dalam satu aplikasi. Tiap slot login sendiri, "
+                + "cookie dan datanya terpisah total dari slot lain. "
+                + "Kurang? Tambah slot di bawah daftar.", 14, MUTED, false);
         sub.setPadding(0, dp(4), 0, dp(18));
         root.addView(sub);
 
@@ -116,8 +117,29 @@ public class MainActivity extends Activity {
 
     private void rebuildList() {
         listBox.removeAllViews();
-        for (int slot = 1; slot <= SlotStore.SLOT_COUNT; slot++) {
+        int count = SlotStore.visibleCount(this);
+        for (int slot = 1; slot <= count; slot++) {
             listBox.addView(slotCard(slot));
+        }
+        if (count < SlotStore.MAX_SLOTS) {
+            Button add = new Button(this);
+            add.setText("+ Tambah Slot");
+            add.setTextColor(ACCENT);
+            add.setAllCaps(false);
+            add.setTextSize(16);
+            add.setBackground(rounded(ACCENT_SOFT, 16));
+            add.setPadding(dp(16), dp(14), dp(16), dp(14));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.bottomMargin = dp(10);
+            add.setLayoutParams(lp);
+            add.setOnClickListener(v -> {
+                SlotStore.setVisibleCount(this, count + 1);
+                Toast.makeText(this, "Slot " + (count + 1) + " ditambahkan",
+                        Toast.LENGTH_SHORT).show();
+                rebuildList();
+            });
+            listBox.addView(add);
         }
     }
 
@@ -173,13 +195,34 @@ public class MainActivity extends Activity {
     }
 
     private void slotMenu(final int slot) {
+        boolean bisaHapus = slot == SlotStore.visibleCount(this)
+                && slot > SlotStore.DEFAULT_SLOTS;
+        CharSequence[] items = bisaHapus
+                ? new CharSequence[]{"Ganti nama slot", "Reset slot (hapus login)",
+                        "Hapus slot ini dari daftar"}
+                : new CharSequence[]{"Ganti nama slot", "Reset slot (hapus login)"};
         new AlertDialog.Builder(this)
                 .setTitle(names[slot - 1])
-                .setItems(new CharSequence[]{"Ganti nama slot", "Reset slot (hapus login)"},
-                        (d, which) -> {
-                            if (which == 0) renameDialog(slot);
-                            else resetDialog(slot);
-                        })
+                .setItems(items, (d, which) -> {
+                    if (which == 0) renameDialog(slot);
+                    else if (which == 1) resetDialog(slot);
+                    else removeSlotDialog(slot);
+                })
+                .show();
+    }
+
+    private void removeSlotDialog(final int slot) {
+        new AlertDialog.Builder(this)
+                .setTitle("Hapus " + names[slot - 1] + " dari daftar?")
+                .setMessage("Kartu slot ini hilang dari daftar dan loginnya ikut dihapus. "
+                        + "Slot lain tidak terpengaruh. Slot bisa ditambah lagi nanti, "
+                        + "tapi harus login ulang.")
+                .setPositiveButton("Hapus", (d, w) -> {
+                    SlotStore.resetSlot(this, slot);
+                    SlotStore.setVisibleCount(this, slot - 1);
+                    rebuildList();
+                })
+                .setNegativeButton("Batal", null)
                 .show();
     }
 

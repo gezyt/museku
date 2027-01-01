@@ -62,7 +62,7 @@ public abstract class KeepAliveService extends Service {
         Notification n = b
                 .setSmallIcon(R.mipmap.ic_launcher)
                 .setContentTitle(name + " tetap hidup")
-                .setContentText("SlotMuse menjaga slot ini berjalan di latar belakang")
+                .setContentText("Museku menjaga slot ini berjalan di latar belakang")
                 .setContentIntent(openPi)
                 .setOngoing(true)
                 .addAction(new Notification.Action.Builder(null, "Berhenti", stopPi).build())
