@@ -10,9 +10,19 @@ let mainWindow = null;
 let tray = null;
 const slotWindows = new Map(); // slot -> BrowserWindow
 
-// Nama aplikasi kini Museku, tapi folder data tetap yang lama (SlotMuse)
-// supaya nama slot dan login yang sudah ada tidak hilang saat update.
-app.setPath('userData', path.join(app.getPath('appData'), 'SlotMuse'));
+// Nama aplikasi kini Museku; folder data dipatok ke SlotMuse. Versi lama
+// ternyata menyimpan data di folder slotmuse-desktop, jadi bila folder
+// baru masih kosong, salin data lama ke sini sekali jalan supaya nama
+// slot dan login tidak hilang saat update.
+const userDataDir = path.join(app.getPath('appData'), 'SlotMuse');
+try {
+  const lama = path.join(app.getPath('appData'), 'slotmuse-desktop');
+  if (!fs.existsSync(path.join(userDataDir, 'slots.json'))
+      && fs.existsSync(path.join(lama, 'slots.json'))) {
+    fs.cpSync(lama, userDataDir, { recursive: true });
+  }
+} catch (_) { /* abaikan; aplikasi tetap jalan dengan data apa adanya */ }
+app.setPath('userData', userDataDir);
 
 // ---------- penyimpanan sederhana (nama slot, terakhir dibuka, tray) ----------
 const storeFile = () => path.join(app.getPath('userData'), 'slots.json');

@@ -1,6 +1,6 @@
 {
   "name": "slotmuse-desktop",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Akun Muse dalam satu aplikasi desktop Linux, tiap slot login terpisah, slot bisa ditambah",
   "main": "src/main.js",
   "author": "PakGun <gunanto1010@gmail.com>",
