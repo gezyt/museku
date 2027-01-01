@@ -28,7 +28,10 @@
       ],
       "category": "Network",
       "icon": "assets/icon.png",
-      "synopsis": "Slot akun Muse, login terpisah tiap slot, bisa ditambah"
+      "synopsis": "Slot akun Muse, login terpisah tiap slot, bisa ditambah",
+      "desktop": {
+        "StartupWMClass": "slotmuse-desktop"
+      }
     },
     "deb": {
       "maintainer": "PakGun <gunanto1010@gmail.com>"
